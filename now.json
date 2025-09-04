@@ -1,0 +1,55 @@
+{
+    "version": 2,
+    "functions": {
+        "api/v1/yt-dlp.py": {
+            "maxDuration": 300
+        },
+        "api/v1/playlist-items.ts": {
+            "maxDuration": 300
+        },
+        "api/v1/channel-broadcasts.ts": {
+            "maxDuration": 60
+        }
+    },
+    "headers": [
+        {
+            "source": "/playlist-items/:path*",
+            "headers": [
+                {
+                    "key": "cache-control",
+                    "value": "s-maxage=300, stale-while-revalidate"
+                }
+            ]
+        },
+        {
+            "source": "/channel-broadcasts/:path*",
+            "headers": [
+                {
+                    "key": "cache-control",
+                    "value": "s-maxage=60, stale-while-revalidate"
+                }
+            ]
+        }
+    ],
+    "rewrites": [
+        {
+            "source": "/api/info",
+            "destination": "api/v1/yt-dlp.py"
+        },
+        {
+            "source": "/api/version",
+            "destination": "api/v1/yt-dlp.py"
+        },
+        {
+            "source": "/playlist-items/:path*",
+            "destination": "api/v1/playlist-items.ts"
+        },        {
+            "source": "/channel-broadcasts/:path*",
+            "destination": "api/v1/channel-broadcasts.ts"
+        },
+        {
+            "source": "/(.*)",
+            "destination": "/public/$1"
+        }
+    ]
+}

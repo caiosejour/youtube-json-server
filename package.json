@@ -1,0 +1,43 @@
+{
+  "name": "youtube-json-server",
+  "version": "1.0.0",
+  "description": "Your personal Youtube API server to get Youtube API responses without needing credentials. ",
+  "main": "subreddit.js",
+  "scripts": {
+    "test": "ava --timeout=1m",
+    "clean": "npm cache clean --force",
+    "vercel-dev": "vercel dev"
+  },
+  "ava": {
+    "require": [
+      "esm"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ThatGuySam/youtube-json-server.git"
+  },
+  "author": "@ThatGuySam",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ThatGuySam/youtube-json-server/issues"
+  },
+  "homepage": "https://github.com/ThatGuySam/youtube-json-server#readme",
+  "dependencies": {
+    "@types/node": "^20.12.12",
+    "@vercel/node": "^3.1.5",
+    "axios": "^1.7.2",
+    "dotenv": "^8.6.0",
+    "googleapis": "^137.1.0"
+  },
+  "devDependencies": {
+    "ava": "^3.15.0",
+    "cross-env": "^7.0.3",
+    "esm": "^3.2.25",
+    "laravel-mix": "^5.0.9",
+    "puppeteer": "^2.1.1",
+    "test-listen": "^1.1.0",
+    "vue-template-compiler": "^2.7.16",
+    "zeit-now-node-server": "^1.0.1"
+  }
+}
